@@ -1,0 +1,56 @@
+{
+  "name": "appi",
+  "version": "0.1.0",
+  "description": "macOS 应用信息工具包 - 查找应用路径、读取应用版本等信息",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build && pnpm run build:types",
+    "prepublishOnly": "pnpm build",
+    "build:types": "rollup -c rollup.dts.config.cjs",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "macos",
+    "app",
+    "bundle",
+    "plist",
+    "spotlight",
+    "mdfind"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "plist": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/plist": "^3.0.5",
+    "typescript": "~5.9.3",
+    "vite": "npm:rolldown-vite@7.2.5",
+    "vite-plugin-compression": "^0.5.1",
+    "terser": "^5.17.0",
+    "rollup": "^4.55.1",
+    "rollup-plugin-dts": "^4.2.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:rolldown-vite@7.2.5"
+    }
+  }
+}
