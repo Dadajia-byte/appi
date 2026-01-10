@@ -1,34 +1,40 @@
-import { defineConfig } from 'vite';
-import { resolve } from 'path';
-import compression from 'vite-plugin-compression';
+import { defineConfig } from "vite";
+import { resolve, dirname } from "path";
+import { fileURLToPath } from "url";
+import compression from "vite-plugin-compression";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 export default defineConfig({
   plugins: [
     // gzip only
     compression({
-      algorithm: 'gzip',
-      ext: '.gz',
+      algorithm: "gzip",
+      ext: ".gz",
       threshold: 10240,
     }),
   ],
   build: {
-    target: 'es2018',
+    target: "es2018",
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'appi',
-      fileName: 'index',
-      formats: ['es'],
+      entry: {
+        index: resolve(__dirname, "src/index.ts"),
+        mac: resolve(__dirname, "src/mac/index.ts"),
+        win: resolve(__dirname, "src/win/index.ts"),
+      },
+      name: "appi",
+      formats: ["es"],
     },
     rollupOptions: {
-      external: ['child_process', 'fs', 'path'],
+      external: ["child_process", "fs", "path", "regedit"],
       output: {
-        format: 'es',
-        entryFileNames: 'index.js',
-        inlineDynamicImports: true,
+        format: "es",
+        entryFileNames: "[name].js",
       },
     },
     sourcemap: false,
-    minify: 'terser',
+    minify: "terser",
     terserOptions: {
       compress: {
         drop_console: true,
@@ -42,4 +48,3 @@ export default defineConfig({
     chunkSizeWarningLimit: 1000,
   },
 });
-

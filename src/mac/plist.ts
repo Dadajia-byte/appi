@@ -1,7 +1,7 @@
-import * as fs from 'fs';
-import * as path from 'path';
-import * as plist from 'plist';
-import type { AppInfo } from './types';
+import * as fs from "fs";
+import * as path from "path";
+import * as plist from "plist";
+import type { AppInfo } from "./types";
 
 /**
  * 读取应用的 Info.plist 文件
@@ -10,11 +10,11 @@ import type { AppInfo } from './types';
  */
 function readPlist(appPath: string): Record<string, unknown> | null {
   try {
-    const plistPath = path.join(appPath, 'Contents', 'Info.plist');
+    const plistPath = path.join(appPath, "Contents", "Info.plist");
     if (!fs.existsSync(plistPath)) {
       return null;
     }
-    const plistContent = fs.readFileSync(plistPath, 'utf-8');
+    const plistContent = fs.readFileSync(plistPath, "utf-8");
     return plist.parse(plistContent) as Record<string, unknown>;
   } catch {
     return null;
@@ -29,9 +29,9 @@ function readPlist(appPath: string): Record<string, unknown> | null {
 export function getAppVersion(appPath: string): string {
   const parsed = readPlist(appPath);
   if (!parsed) {
-    return '';
+    return "";
   }
-  return (parsed.CFBundleShortVersionString as string) || '';
+  return (parsed.CFBundleShortVersionString as string) || "";
 }
 
 /**
@@ -40,40 +40,47 @@ export function getAppVersion(appPath: string): string {
  * @param bundleId 应用的 bundleId（可选，如果不提供则从 plist 读取）
  * @returns 应用信息对象
  */
-export function getAppDetails(appPath: string, bundleId?: string): AppInfo | null {
+export function getAppDetails(
+  appPath: string,
+  bundleId?: string
+): AppInfo | null {
   const parsed = readPlist(appPath);
   if (!parsed) {
     return null;
   }
 
-  const resolvedBundleId = bundleId || (parsed.CFBundleIdentifier as string) || '';
-  const name = (parsed.CFBundleName as string) || '';
+  const resolvedBundleId =
+    bundleId || (parsed.CFBundleIdentifier as string) || "";
+  const name = (parsed.CFBundleName as string) || "";
   const displayName = (parsed.CFBundleDisplayName as string) || name;
-  const version = (parsed.CFBundleShortVersionString as string) || '';
-  const buildVersion = (parsed.CFBundleVersion as string) || '';
-  const executableName = (parsed.CFBundleExecutable as string) || '';
-  const minimumSystemVersion = (parsed.LSMinimumSystemVersion as string) || '';
-  const category = (parsed.LSApplicationCategoryType as string) || '';
+  const version = (parsed.CFBundleShortVersionString as string) || "";
+  const buildVersion = (parsed.CFBundleVersion as string) || "";
+  const executableName = (parsed.CFBundleExecutable as string) || "";
+  const minimumSystemVersion = (parsed.LSMinimumSystemVersion as string) || "";
+  const category = (parsed.LSApplicationCategoryType as string) || "";
 
   // 获取图标路径
-  let iconPath = '';
+  let iconPath = "";
   if (parsed.CFBundleIconFile) {
     iconPath = parsed.CFBundleIconFile as string;
     // 如果没有扩展名，添加 .icns
-    if (!iconPath.includes('.')) {
-      iconPath += '.icns';
+    if (!iconPath.includes(".")) {
+      iconPath += ".icns";
     }
-  } else if (parsed.CFBundleIconFiles && Array.isArray(parsed.CFBundleIconFiles)) {
+  } else if (
+    parsed.CFBundleIconFiles &&
+    Array.isArray(parsed.CFBundleIconFiles)
+  ) {
     // 使用第一个图标文件
-    iconPath = (parsed.CFBundleIconFiles[0] as string) || '';
+    iconPath = (parsed.CFBundleIconFiles[0] as string) || "";
   }
 
   // 构建完整路径
   const iconFullPath = iconPath
-    ? path.join(appPath, 'Contents', 'Resources', iconPath)
+    ? path.join(appPath, "Contents", "Resources", iconPath)
     : null;
   const executablePath = executableName
-    ? path.join(appPath, 'Contents', 'MacOS', executableName)
+    ? path.join(appPath, "Contents", "MacOS", executableName)
     : null;
 
   return {
@@ -84,8 +91,10 @@ export function getAppDetails(appPath: string, bundleId?: string): AppInfo | nul
     version,
     buildVersion,
     iconPath,
-    iconFullPath: iconFullPath && fs.existsSync(iconFullPath) ? iconFullPath : null,
-    executablePath: executablePath && fs.existsSync(executablePath) ? executablePath : null,
+    iconFullPath:
+      iconFullPath && fs.existsSync(iconFullPath) ? iconFullPath : null,
+    executablePath:
+      executablePath && fs.existsSync(executablePath) ? executablePath : null,
     executableName,
     minimumSystemVersion,
     category,
@@ -100,9 +109,13 @@ export function getAppDetails(appPath: string, bundleId?: string): AppInfo | nul
 export function getAppName(appPath: string): string {
   const parsed = readPlist(appPath);
   if (!parsed) {
-    return '';
+    return "";
   }
-  return (parsed.CFBundleDisplayName as string) || (parsed.CFBundleName as string) || '';
+  return (
+    (parsed.CFBundleDisplayName as string) ||
+    (parsed.CFBundleName as string) ||
+    ""
+  );
 }
 
 /**
@@ -113,9 +126,9 @@ export function getAppName(appPath: string): string {
 export function getAppBuildVersion(appPath: string): string {
   const parsed = readPlist(appPath);
   if (!parsed) {
-    return '';
+    return "";
   }
-  return (parsed.CFBundleVersion as string) || '';
+  return (parsed.CFBundleVersion as string) || "";
 }
 
 /**
@@ -126,8 +139,7 @@ export function getAppBuildVersion(appPath: string): string {
 export function getAppBundleId(appPath: string): string {
   const parsed = readPlist(appPath);
   if (!parsed) {
-    return '';
+    return "";
   }
-  return (parsed.CFBundleIdentifier as string) || '';
+  return (parsed.CFBundleIdentifier as string) || "";
 }
-

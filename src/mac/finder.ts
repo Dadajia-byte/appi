@@ -1,5 +1,5 @@
-import { execSync } from 'child_process';
-import { COMMON_APP_BUNDLE_IDS } from './constant';
+import { execSync } from "child_process";
+import { COMMON_APP_BUNDLE_IDS } from "./constant";
 
 /**
  * 根据bundleId查找app路径
@@ -12,12 +12,12 @@ export function findAppPathByBundleId(bundleId: string): string | null {
     // 使用 mdfind 查找应用
     const result = execSync(
       `mdfind "kMDItemCFBundleIdentifier == '${bundleId}'"`,
-      { encoding: 'utf-8', timeout: 5000 },
+      { encoding: "utf-8", timeout: 5000 }
     ).trim();
 
     if (result) {
       // 返回第一个匹配的路径
-      return result.split('\n')[0];
+      return result.split("\n")[0];
     }
     return null;
   } catch {
@@ -41,4 +41,3 @@ export function findAppPathByName(appName: string): string | null {
     return null;
   }
 }
-

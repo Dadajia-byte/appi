@@ -1,7 +1,7 @@
 {
   "name": "appi",
-  "version": "0.1.0",
-  "description": "macOS 应用信息工具包 - 查找应用路径、读取应用版本等信息",
+  "version": "0.2.0",
+  "description": "跨平台应用信息工具包 - 支持 macOS 和 Windows，查找应用路径、读取应用版本等信息",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -9,6 +9,14 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./mac": {
+      "import": "./dist/mac.js",
+      "types": "./dist/mac.d.ts"
+    },
+    "./win": {
+      "import": "./dist/win.js",
+      "types": "./dist/win.d.ts"
     }
   },
   "files": [
@@ -24,11 +32,14 @@
   },
   "keywords": [
     "macos",
+    "windows",
     "app",
     "bundle",
     "plist",
     "spotlight",
-    "mdfind"
+    "mdfind",
+    "registry",
+    "cross-platform"
   ],
   "author": "",
   "license": "MIT",

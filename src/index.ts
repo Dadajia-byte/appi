@@ -1,88 +1,33 @@
 /**
- * macOS 应用信息工具包
- * 提供查找应用路径、读取应用信息等功能
+ * appi - 跨平台应用信息工具包
+ * 支持 macOS 和 Windows 平台
+ *
+ * @example
+ * // 导入 macOS 模块
+ * import * as mac from 'appi/mac';
+ *
+ * // 导入 Windows 模块
+ * import * as win from 'appi/win';
+ *
+ * // 或者导入全部
+ * import { mac, win } from 'appi';
  */
-import { findAppPathByBundleId, findAppPathByName } from './finder';
-import {
-  getAppVersion,
-  getAppDetails,
-  getAppName,
-  getAppBuildVersion,
-  getAppBundleId,
-} from './plist';
-import type { AppInfo, SimpleAppInfo } from './types';
 
-// 导出类型
-export type { AppInfo, SimpleAppInfo };
+import * as mac from "./mac";
+import * as win from "./win";
 
-// 导出查找功能
-export { findAppPathByBundleId, findAppPathByName } from './finder';
-
-// 导出 plist 读取功能
-export {
-  getAppVersion,
-  getAppDetails,
-  getAppName,
-  getAppBuildVersion,
-  getAppBundleId,
-};
+export const platform = process.platform;
+export const isMac = process.platform === "darwin";
+export const isWin = process.platform === "win32";
 
 /**
- * 根据 bundleId 获取应用的完整信息
- * @param bundleId 应用的 bundleId
- * @returns 包含路径和版本的对象，如果未找到则返回 null
+ * 跨平台应用名查找（自动分平台）
  */
-export function getAppInfo(bundleId: string): SimpleAppInfo | null {
-  const appPath = findAppPathByBundleId(bundleId);
-  if (!appPath) {
-    return null;
-  }
-
-  const version = getAppVersion(appPath);
-  return {
-    path: appPath,
-    version,
-  };
+export function findAppByName(appName: string) {
+  if (isMac) return mac.findAppByName(appName);
+  if (isWin) return win.findAppByName(appName);
+  return null;
 }
 
-/**
- * 根据 bundleId 获取应用的详细信息
- * @param bundleId 应用的 bundleId
- * @returns 完整的应用信息对象，如果未找到则返回 null
- */
-export function getAppFullInfo(bundleId: string): AppInfo | null {
-  const appPath = findAppPathByBundleId(bundleId);
-  if (!appPath) {
-    return null;
-  }
-
-  return getAppDetails(appPath, bundleId);
-}
-
-/** 根据应用名称获取应用的完整信息
- * @param appName 应用的名称
- * @returns 完整的应用信息对象，如果未找到则返回 null
- */
-export function getAppFullInfoByName(appName: string): AppInfo | null {
-  const appPath = findAppPathByName(appName);
-  if (!appPath) {
-    return null;
-  }
-  return getAppDetails(appPath);
-}
-
-/** 根据应用名称获取应用的简单信息
- * @param appName 应用的名称
- * @returns 简单的应用信息对象，如果未找到则返回 null
- */
-export function getAppInfoByName(appName: string): SimpleAppInfo | null {
-  const appPath = findAppPathByName(appName);
-  if (!appPath) {
-    return null;
-  }
-  const version = getAppVersion(appPath);
-  return {
-    path: appPath,
-    version,
-  };
-}
+// 细分 API 仍可通过 import { mac, win } from 'appi' 获取
+export { mac, win };
